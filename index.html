@@ -1,142 +1,556 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name | Portfolio</title>
-  <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>Shaivi Magadum | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'JetBrains Mono', monospace; background-color: #090d16; color: #e2e8f0; }
-    .blink { animation: blink 1s step-end infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --muted: #5a6068;
+      --accent: #1d5b5b;
+      --accent-soft: #e8f1f1;
+      --border: #e5e2dc;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 247, 244, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero */
+    header {
+      padding: 5.5rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 680px;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #154545;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      color: var(--text);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #cbd5d5;
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .org {
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.98rem;
+    }
+
+    .date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .card ul {
+      margin-top: 0.75rem;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card li {
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Tags / Pills */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 3.5rem 0 2.5rem;
+      }
+      section {
+        padding: 3rem 0;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
   </style>
 </head>
-<body class="max-w-4xl mx-auto px-6 py-8 selection:bg-emerald-500 selection:text-black">
+<body>
 
-  <!-- Top Terminal Nav -->
-  <nav class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-12 border-b border-slate-800 text-sm">
-    <span class="text-emerald-400 font-bold">~/your_handle</span>
-    <div class="flex flex-wrap gap-4 text-slate-400">
-      <a href="#about" class="hover:text-emerald-400 transition">$ cd about</a>
-      <a href="#projects" class="hover:text-emerald-400 transition">$ cd projects</a>
-      <a href="#skills" class="hover:text-emerald-400 transition">$ cd skills</a>
-      <a href="#contact" class="hover:text-emerald-400 transition">$ cd contact</a>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Shaivi Magadum</a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#awards">Honors</a>
+        <a href="#education">Education</a>
+        <a href="#volunteering">Volunteering</a>
+      </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="mb-20">
-    <p class="text-emerald-400 text-sm mb-2">❯ whoami</p>
-    <h1 class="text-4xl sm:text-5xl font-bold text-white mb-4">
-      Your Name <span class="text-emerald-400 blink">▊</span>
-    </h1>
-    <p class="text-slate-400 text-sm mb-6">❯ cat intro.txt</p>
-    <p class="text-slate-300 leading-relaxed max-w-2xl mb-8">
-      High school builder focused on software, hardware, and problem-solving. Class of 2027 • Your High School.
-    </p>
-
-    <!-- Highlight Stats -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-      <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-4">
-        <div class="text-xl font-bold text-emerald-400">4.0</div>
-        <div class="text-xs text-slate-400">GPA</div>
+  <div class="container">
+    <header>
+      <span class="eyebrow">PR Team at GirlCON &bull; Sophomore @ VHHS</span>
+      <h1>Shaivi Magadum</h1>
+      <p class="hero-subtitle">
+        Student leader, educator, and STEM enthusiast based in Vernon Hills, Illinois. Focused on public relations, youth leadership, robotics, and using technology to solve real-world problems.
+      </p>
+      <div class="hero-meta">
+        <span>&#128205; Vernon Hills, Illinois</span>
+        <span>&#127891; Vernon Hills High School (Class of 2029)</span>
       </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-4">
-        <div class="text-xl font-bold text-emerald-400">1st Place</div>
-        <div class="text-xs text-slate-400">Hackathon Win</div>
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-primary">Explore Experience</a>
+        <!-- Replace # with your public LinkedIn or GitHub URL -->
+        <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-4">
-        <div class="text-xl font-bold text-emerald-400">Captain</div>
-        <div class="text-xs text-slate-400">Robotics / CS Club</div>
-      </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-4">
-        <div class="text-xl font-bold text-emerald-400">5+ Builds</div>
-        <div class="text-xs text-slate-400">Shipped Projects</div>
-      </div>
-    </div>
+    </header>
 
-    <div class="flex gap-4 text-sm">
-      <a href="#projects" class="bg-emerald-500 text-slate-950 font-bold px-4 py-2 rounded hover:bg-emerald-400 transition">./view_projects.sh →</a>
-      <a href="#contact" class="border border-slate-700 px-4 py-2 rounded hover:border-emerald-400 transition">./contact_me.sh</a>
-    </div>
-  </header>
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
 
-  <!-- About Section -->
-  <section id="about" class="mb-20">
-    <p class="text-emerald-400 text-sm mb-4">~/about $ cat profile.json</p>
-    <pre class="bg-slate-900/80 border border-slate-800 rounded-lg p-5 text-xs sm:text-sm overflow-x-auto text-slate-300 leading-relaxed">{
-  "name": "Your Name",
-  "school": "Your High School",
-  "gradYear": 2027,
-  "interests": ["Web Dev", "Robotics", "AI", "Math"],
-  "status": "Open to internships & collaborations"
-}</pre>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="mb-20">
-    <p class="text-emerald-400 text-sm mb-6">~/projects $ ls -la</p>
-    <div class="grid sm:grid-cols-2 gap-6">
-      <div class="bg-slate-900/80 border border-slate-800 hover:border-emerald-500/60 rounded-lg p-6 transition">
-        <div class="flex justify-between text-xs text-slate-400 mb-2">
-          <span>project-one/</span>
-          <span class="text-emerald-400">completed</span>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">National Team Member - PR</div>
+              <div class="org">GirlCON</div>
+            </div>
+            <span class="date">Nov 2026 &ndash; Present</span>
+          </div>
+          <p>Currently serving as a member of the Public Relations Team in preparation for GirlCON 2027.</p>
         </div>
-        <h3 class="text-lg font-bold text-white mb-2">Project One Title</h3>
-        <p class="text-sm text-slate-300 mb-4">Short one-sentence description of what you built and the problem it solves.</p>
-        <div class="text-xs bg-emerald-950/60 border border-emerald-800/50 text-emerald-300 p-2.5 rounded mb-4">
-          OUTCOME: Won 1st place / Reached 200+ users
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">National Youth Leadership Council Member</div>
+              <div class="org">VFF USA</div>
+            </div>
+            <span class="date">Aug 2025 &ndash; Dec 2026</span>
+          </div>
+          <ul>
+            <li>Selected as one of 10 students nationwide to serve as a National Youth Leadership Council Member.</li>
+            <li>Worked with a panel of college and high school students to raise funds for rural communities in India through events such as India Giving Day.</li>
+          </ul>
         </div>
-        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
-          <span class="bg-slate-800 px-2 py-1 rounded">Python</span>
-          <span class="bg-slate-800 px-2 py-1 rounded">HTML/CSS</span>
-          <span class="bg-slate-800 px-2 py-1 rounded">Arduino</span>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">Academic Coach (Part-time)</div>
+              <div class="org">North South Foundation &middot; Vernon Hills, IL</div>
+            </div>
+            <span class="date">Jul 2025 &ndash; Oct 2026</span>
+          </div>
+          <ul>
+            <li>Worked in a collaborative setting to educate students in grades 3&ndash;8 in biology, computer science, and mathematics.</li>
+            <li>Assisted in teaching students in grades 6&ndash;8 topics related to microbiology, anatomy, cryptography, and physics.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">Zero Robotics Program Coordinator</div>
+              <div class="org">Massachusetts Institute of Technology &middot; Vernon Hills, IL</div>
+            </div>
+            <span class="date">Jun 2026 &ndash; Aug 2026</span>
+          </div>
+          <ul>
+            <li>Part of a team that brought the MIT Zero Robotics Program to 15+ middle and elementary schoolers.</li>
+            <li>Led weekly meetings to engage students in intermediate to advanced projects related to NASA's Astrobee Satellites.</li>
+            <li>Won the Zero Robotics Student Video Competition @ MIT Media Lab.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">National Competitor</div>
+              <div class="org">International Academic Competitions &middot; Orlando, FL</div>
+            </div>
+            <span class="date">May 2025 &ndash; Jun 2025</span>
+          </div>
+          <ul>
+            <li>Qualified for and competed in the National Science &amp; History Bees, reaching the quarterfinals.</li>
+            <li>Placed 2nd in both the Model UN Crisis Delegation and the National Political Science Exam, and earned a top 5 finish in the National Biology Exam.</li>
+            <li>Qualified for the International Environmental Science Olympiad in Puerto Rico and the International History Olympiad in Vienna, Austria.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Project</h2>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="role">MedScan</div>
+            <div class="org">Intelligent Pre-Visit Medical Assistant</div>
+          </div>
+          <span class="date">Apr 2025 &ndash; Jun 2025</span>
+        </div>
+        <p>
+          MedScan is an intelligent pre-visit assistant designed to streamline doctor appointments. Before a medical consultation, MedScan engages patients with quick questions about their symptoms and current health status. It summarizes these responses and combines them with the patient's medical history (if available), giving doctors a clear, concise overview before the appointment begins.
+        </p>
+        <div class="tags">
+          <span class="tag">Healthcare Tech</span>
+          <span class="tag">AI / Workflow</span>
+          <span class="tag">Patient Experience</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h2 class="section-title">Honors &amp; Awards</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">STEAM Scholar Award Recipient</div>
+              <div class="org">Issued by Congressman Brad Schneider</div>
+            </div>
+            <span class="date">Oct 2026</span>
+          </div>
+          <p>Recognized for excellence and leadership in Science, Technology, Engineering, Arts, and Mathematics.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">John Locke Global Essay Competition</div>
+              <div class="org">High Commendation &middot; The John Locke Institute</div>
+            </div>
+            <span class="date">Jul 2026</span>
+          </div>
+          <p>Placed in the top 3% worldwide out of 100,000+ entries with an essay covering &ldquo;The Philosophy of Right &amp; Wrong.&rdquo;</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education &amp; Certifications</h2>
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">Vernon Hills High School</div>
+              <div class="org">High School Diploma &middot; Grade 10</div>
+            </div>
+            <span class="date">Aug 2025 &ndash; May 2029</span>
+          </div>
+          <div class="tags">
+            <span class="tag">AP Computer Science Principles &bull; Score: 5</span>
+            <span class="tag">AP World History - Modern &bull; Score: 5</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">Forest Bluff School</div>
+              <div class="org">Primary Education</div>
+            </div>
+            <span class="date">2016 &ndash; 2020</span>
+          </div>
         </div>
       </div>
 
-      <div class="bg-slate-900/80 border border-slate-800 hover:border-emerald-500/60 rounded-lg p-6 transition">
-        <div class="flex justify-between text-xs text-slate-400 mb-2">
-          <span>project-two/</span>
-          <span class="text-emerald-400">completed</span>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">AI Fluency for Non-Profits</div>
+              <div class="org">Anthropic</div>
+            </div>
+            <span class="date">Issued Jun 2026</span>
+          </div>
+          <p>License &amp; Certification in applying AI responsibly and effectively for non-profit impact.</p>
         </div>
-        <h3 class="text-lg font-bold text-white mb-2">Project Two Title</h3>
-        <p class="text-sm text-slate-300 mb-4">Short one-sentence description of another build, research project, or app.</p>
-        <div class="text-xs bg-emerald-950/60 border border-emerald-800/50 text-emerald-300 p-2.5 rounded mb-4">
-          OUTCOME: State finalist / Automated club workflow
-        </div>
-        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
-          <span class="bg-slate-800 px-2 py-1 rounded">JavaScript</span>
-          <span class="bg-slate-800 px-2 py-1 rounded">Git</span>
-          <span class="bg-slate-800 px-2 py-1 rounded">3D CAD</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Skills Section -->
-  <section id="skills" class="mb-20">
-    <p class="text-emerald-400 text-sm mb-4">~/skills $ cat stack.yml</p>
-    <div class="grid sm:grid-cols-2 gap-4 text-sm">
-      <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-4">
-        <div class="text-emerald-400 font-bold mb-2">Languages:</div>
-        <div class="text-slate-300">Python, Java, JavaScript, HTML/CSS, C++</div>
+        <div class="card">
+          <div class="role" style="margin-bottom: 0.5rem;">Languages</div>
+          <div class="tags">
+            <span class="tag">English (Native / Bilingual)</span>
+            <span class="tag">Hindi (Limited Working)</span>
+            <!-- Add your 3rd language here -->
+          </div>
+        </div>
       </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-4">
-        <div class="text-emerald-400 font-bold mb-2">Tools & Hardware:</div>
-        <div class="text-slate-300">Git & GitHub, VS Code, Arduino, Fusion 360</div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <footer id="contact" class="pt-8 border-t border-slate-800 text-sm">
-    <p class="text-emerald-400 mb-4">~/contact $ ./reach_out.sh</p>
-    <div class="flex flex-wrap gap-4 mb-8">
-      <a href="mailto:you@example.com" class="bg-slate-900 border border-slate-700 hover:border-emerald-400 px-4 py-2 rounded transition">📧 Email Me</a>
-      <a href="https://github.com" target="_blank" class="bg-slate-900 border border-slate-700 hover:border-emerald-400 px-4 py-2 rounded transition">💻 GitHub</a>
-    </div>
-    <p class="text-xs text-slate-500">❯ exit ▊</p>
+    <section id="volunteering">
+      <h2 class="section-title">Volunteering</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">Science Olympiad Proctor</div>
+              <div class="org">University of Chicago</div>
+            </div>
+            <span class="date">Jan 2026</span>
+          </div>
+          <ul>
+            <li>Served as a proctor for the Division B Hovercraft event.</li>
+            <li>Accumulated 12+ volunteer hours over the course of the invitational.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="role">Science Olympiad Regional Proctor &ndash; Division B</div>
+              <div class="org">College of Lake County</div>
+            </div>
+            <span class="date">Mar 2026</span>
+          </div>
+          <p>Supported regional Science Olympiad competition operations and student events.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Shaivi Magadum. Built with HTML &amp; CSS for GitHub Pages.</p>
   </footer>
 
 </body>
