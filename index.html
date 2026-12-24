@@ -1,148 +1,160 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shaivi Magadum | Portfolio</title>
+  <title>Shaivi Magadum // Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f5f1;
-      --bg-glow-1: rgba(29, 91, 91, 0.12);
-      --bg-glow-2: rgba(124, 92, 191, 0.09);
-      --surface: rgba(255, 255, 255, 0.78);
-      --surface-solid: #ffffff;
-      --text: #16191d;
-      --muted: #555e68;
-      --accent: #175c5c;
-      --accent-2: #6d4aff;
-      --accent-soft: rgba(23, 92, 92, 0.1);
-      --border: rgba(22, 25, 29, 0.09);
-      --shadow: 0 12px 32px -12px rgba(22, 25, 29, 0.08);
-      --radius: 20px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0c0f12;
-      --bg-glow-1: rgba(45, 212, 191, 0.13);
-      --bg-glow-2: rgba(139, 92, 246, 0.14);
-      --surface: rgba(21, 26, 32, 0.75);
-      --surface-solid: #151a20;
-      --text: #f1f5f9;
-      --muted: #9aa6b2;
-      --accent: #2dd4bf;
+      --bg: #07090d;
+      --surface: rgba(16, 20, 28, 0.72);
+      --surface-solid: #10141c;
+      --text: #f3f6fc;
+      --muted: #919db1;
+      --accent: #38bdf8;
       --accent-2: #a78bfa;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --border: rgba(255, 255, 255, 0.09);
-      --shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.5);
+      --accent-3: #34d399;
+      --border: rgba(255, 255, 255, 0.08);
+      --glow: rgba(56, 189, 248, 0.16);
+      --radius: 22px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    [data-theme="light"] {
+      --bg: #f4f6f9;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --accent-3: #059669;
+      --border: rgba(15, 23, 42, 0.1);
+      --glow: rgba(2, 132, 199, 0.12);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
       overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
-    /* Ambient Background Glows */
-    .ambient-bg {
+    /* Animated Aurora Mesh Background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(600px circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(650px circle at 85% 20%, rgba(167, 139, 250, 0.16), transparent 60%),
+        radial-gradient(500px circle at 50% 90%, rgba(52, 211, 153, 0.11), transparent 65%);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.06) translate(-1%, 2%); }
+    }
+
+    /* Subtle Dot Grid Overlay */
+    .grid-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 12% 10%, var(--bg-glow-1), transparent 38%),
-        radial-gradient(circle at 88% 18%, var(--bg-glow-2), transparent 40%),
-        radial-gradient(circle at 50% 85%, var(--bg-glow-1), transparent 45%);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
     }
 
-    /* Sticky Glass Nav */
-    nav {
+    [data-theme="light"] .grid-bg {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+    }
+
+    /* Floating Pill Navbar */
+    .nav-wrap {
       position: sticky;
-      top: 0;
+      top: 16px;
       z-index: 100;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
+      justify-content: center;
+      padding: 0 1rem;
     }
 
-    .brand {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.65rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-right {
+    nav {
       display: flex;
       align-items: center;
       gap: 1.25rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.45);
       flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 12px var(--accent-3);
     }
 
     .nav-links {
       display: flex;
-      gap: 1.15rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
     .nav-links a {
-      text-decoration: none;
       color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: color 0.2s ease;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--accent);
-    }
+    .nav-links a:hover { color: var(--text); }
 
     .theme-btn {
-      background: var(--surface-solid);
+      background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.42rem 0.78rem;
+      padding: 0.32rem 0.72rem;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s, color 0.2s;
     }
 
-    .theme-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -151,770 +163,712 @@
 
     /* Hero */
     header {
-      padding: 5rem 0 3.5rem;
+      padding: 5.5rem 0 3.5rem;
+      text-align: center;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .eyebrow {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.4rem 0.85rem;
+      padding: 0.4rem 0.9rem;
       border-radius: 999px;
-      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      margin-bottom: 1.5rem;
     }
 
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
-    }
+    .status-pill span { color: var(--accent-3); font-weight: 600; }
 
     h1 {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(3.2rem, 6.5vw, 5.2rem);
+      font-size: clamp(3.6rem, 8.5vw, 6.8rem);
       font-weight: 400;
-      line-height: 0.98;
-      letter-spacing: -0.02em;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
       margin-bottom: 1.15rem;
     }
 
-    .hero-gradient {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    .grad-text {
+      font-style: italic;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-style: italic;
+      animation: shine 6s linear infinite;
     }
 
-    .hero-subtitle {
-      font-size: 1.08rem;
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .typing-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.92rem, 2vw, 1.12rem);
+      color: var(--accent);
+      min-height: 1.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      max-width: 600px;
+      margin: 0 auto 2rem;
       color: var(--muted);
-      max-width: 580px;
-      margin-bottom: 1.75rem;
+      font-size: 1.05rem;
     }
 
-    .hero-actions {
+    .hero-btns {
       display: flex;
       gap: 0.85rem;
+      justify-content: center;
       flex-wrap: wrap;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.72rem 1.35rem;
+      padding: 0.78rem 1.5rem;
       border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.9rem;
       font-weight: 600;
-      transition: all 0.22s ease;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #0f766e);
-      color: #fff;
-      box-shadow: 0 10px 24px -10px var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07090d;
+      box-shadow: 0 10px 30px -10px var(--accent);
     }
 
-    [data-theme="dark"] .btn-primary {
-      color: #0b1115;
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px -10px var(--accent-2); }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .btn-secondary {
+    .btn-ghost {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    /* Infinite Marquee */
+    .marquee {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 3rem;
     }
 
-    /* Bento Highlight Grid in Hero */
-    .bento-stats {
+    .marquee-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      animation: scroll 28s linear infinite;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .marquee-track b { color: var(--text); font-weight: 600; }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Bento Grid Stats */
+    .bento {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
+      margin-bottom: 4rem;
     }
 
-    .stat-card {
+    /* Spotlight Card Base */
+    .spot-card {
+      position: relative;
       background: var(--surface);
-      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.35rem;
-      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .stat-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
+    .spot-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(350px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }
 
-    .stat-num {
+    .spot-card:hover::before { opacity: 1; }
+    .spot-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.35); }
+
+    .stat-big {
       font-family: 'Instrument Serif', serif;
-      font-size: 2.35rem;
+      font-size: 2.9rem;
       line-height: 1;
-      color: var(--text);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
 
-    .stat-label {
+    .stat-sub {
       font-size: 0.82rem;
       color: var(--muted);
-      font-weight: 500;
+      font-family: 'JetBrains Mono', monospace;
     }
 
     /* Sections */
-    section {
-      padding: 3.75rem 0;
-    }
+    section { padding: 3rem 0; }
 
-    .section-header {
+    .sec-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-end;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
     }
 
-    .section-title {
+    .sec-title {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(2.1rem, 4vw, 2.75rem);
+      font-size: clamp(2.2rem, 4.5vw, 3.1rem);
       font-weight: 400;
-      letter-spacing: -0.015em;
+      line-height: 1;
     }
 
-    .section-sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.65rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(23, 92, 92, 0.35);
-    }
-
-    [data-theme="dark"] .card:hover {
-      border-color: rgba(45, 212, 191, 0.4);
-    }
-
-    .exp-stack {
+    /* Filter Pills */
+    .filters {
       display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Cards Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.15rem; }
+
+    .item.hidden { display: none; }
 
     .card-top {
       display: flex;
-      align-items: flex-start;
-      gap: 1.15rem;
-      margin-bottom: 0.85rem;
-    }
-
-    /* Custom Branded Badges (Easy to swap with <img> later) */
-    .org-badge {
-      width: 54px;
-      height: 54px;
-      min-width: 54px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.28);
-      overflow: hidden;
-    }
-
-    .badge-girlcon { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
-    .badge-vff     { background: linear-gradient(135deg, #f59e0b, #ea580c); }
-    .badge-nsf     { background: linear-gradient(135deg, #0284c7, #1d4ed8); }
-    .badge-mit     { background: linear-gradient(135deg, #a31f34, #475569); }
-    .badge-iac     { background: linear-gradient(135deg, #0f766e, #0d9488); }
-    .badge-vhhs    { background: linear-gradient(135deg, #1d4ed8, #0f172a); }
-    .badge-medscan { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
-    .badge-anth    { background: linear-gradient(135deg, #d97706, #78350f); }
-    .badge-scioly  { background: linear-gradient(135deg, #16a34a, #047857); }
-
-    .card-meta {
-      flex: 1;
-      display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
     }
 
-    .role {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .org {
-      color: var(--accent);
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       font-weight: 600;
-      font-size: 0.92rem;
-      margin-top: 0.15rem;
-    }
-
-    .date {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 0.28rem 0.7rem;
+      padding: 0.28rem 0.65rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
       white-space: nowrap;
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .badge-purple { background: rgba(167, 139, 250, 0.15); color: var(--accent-2); }
+    .badge-green  { background: rgba(52, 211, 153, 0.14); color: var(--accent-3); }
 
-    .card ul {
+    .card-title { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+    .card-org { color: var(--accent); font-size: 0.88rem; font-weight: 600; margin-top: 0.2rem; }
+    .card-desc { color: var(--muted); font-size: 0.92rem; margin-top: 0.55rem; }
+
+    .card-list {
       margin-top: 0.6rem;
-      padding-left: 1.2rem;
+      padding-left: 1.15rem;
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.9rem;
     }
 
-    .card li {
-      margin-bottom: 0.35rem;
-    }
+    .card-list li { margin-bottom: 0.35rem; }
 
-    /* Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    /* Pills / Tags */
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.48rem;
+      gap: 0.45rem;
       margin-top: 0.9rem;
     }
 
     .tag {
-      font-size: 0.79rem;
-      font-weight: 600;
-      padding: 0.32rem 0.72rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .tag-purple {
-      background: rgba(109, 74, 255, 0.11);
-      color: var(--accent-2);
-    }
-
-    /* Highlight Medal Box */
-    .medal-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.85rem;
-    }
-
-    .medal {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 10px;
-      background: var(--bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       color: var(--text);
     }
 
-    /* Scroll Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+    /* Place Image Cards */
+    .place-card { padding: 0; }
+    .place-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
     }
+    .place-card:hover img { transform: scale(1.05); }
+    .place-body { padding: 1.25rem; }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Footer */
     footer {
       text-align: center;
-      padding: 3rem 1.5rem 3.5rem;
+      padding: 3.5rem 1.5rem;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
       border-top: 1px solid var(--border);
-      margin-top: 2rem;
+      margin-top: 3rem;
     }
 
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
     @media (max-width: 820px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      header {
-        padding: 3.5rem 0 2.5rem;
-      }
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      header { padding: 4rem 0 2.5rem; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg"></div>
+  <div class="aurora"></div>
+  <div class="grid-bg"></div>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="brand">Shaivi Magadum</a>
-      <div class="nav-right">
-        <div class="nav-links">
-          <a href="#experience">Experience</a>
-          <a href="#academics">Academics</a>
-          <a href="#awards">Honors</a>
-          <a href="#athletics">Athletics</a>
-          <a href="#projects">Projects</a>
-        </div>
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+  <div class="nav-wrap">
+    <nav>
+      <a href="#" class="brand"><span class="brand-dot"></span> shaivi.dev</a>
+      <div class="nav-links">
+        <a href="#highlights">Highlights</a>
+        <a href="#places">Places</a>
+        <a href="#academics">Academics</a>
+        <a href="#projects">Projects</a>
       </div>
-    </div>
-  </nav>
+      <button class="theme-btn" id="themeBtn">LIGHT</button>
+    </nav>
+  </div>
 
   <div class="container">
-    <!-- Hero -->
     <header>
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow"><span class="pulse-dot"></span> PR Team @ GirlCON &bull; Sophomore @ VHHS</span>
-          <h1>Shaivi <span class="hero-gradient">Magadum</span></h1>
-          <p class="hero-subtitle">
-            Student leader, educator, varsity athlete, and STEM innovator based in Vernon Hills, Illinois. Combining public relations, robotics, healthcare tech, and global affairs to make an impact.
-          </p>
-          <div class="hero-actions">
-            <a href="#experience" class="btn btn-primary">Explore Portfolio</a>
-            <!-- Swap # with your public LinkedIn / GitHub URLs -->
-            <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </div>
-
-        <div class="bento-stats">
-          <div class="stat-card">
-            <div class="stat-num">4.592</div>
-            <div class="stat-label">Weighted GPA &middot; VHHS</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">Top 3%</div>
-            <div class="stat-label">John Locke Essay (100k+ entries)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">2x</div>
-            <div class="stat-label">Varsity Athlete (Tennis &amp; Track)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">3rd</div>
-            <div class="stat-label">IL State Science Olympiad Team</div>
-          </div>
-        </div>
+      <div class="status-pill"><span>&#9679;</span> Sophomore @ VHHS &middot; Vernon Hills, IL</div>
+      <h1>Shaivi <span class="grad-text">Magadum</span></h1>
+      <div class="typing-line"><span id="typed"></span><span class="cursor"></span></div>
+      <p class="hero-desc">
+        PR Team @ GirlCON, youth council leader, MIT Zero Robotics coordinator, varsity runner &amp; tennis player, and builder of healthcare tech.
+      </p>
+      <div class="hero-btns">
+        <a href="#highlights" class="btn btn-primary">Explore Work</a>
+        <a href="https://www.linkedin.com/in/shaivi-magadum-0a4082351/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        <a href="https://github.com/ShaiviMagadum" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
       </div>
     </header>
+  </div>
 
-    <!-- Experience -->
-    <section id="experience" class="reveal">
-      <div class="section-header">
-        <h2 class="section-title">Experience</h2>
-        <span class="section-sub">Leadership, Teaching &amp; Research</span>
+  <!-- Scrolling Ticker -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span><b>4.592</b> Weighted GPA</span> &bull;
+      <span><b>Top 3%</b> John Locke Essay (100k+ entries)</span> &bull;
+      <span><b>2nd Place</b> IL National Civics Bee</span> &bull;
+      <span><b>2nd Place</b> National Political Science Exam</span> &bull;
+      <span><b>MIT</b> Zero Robotics Winner</span> &bull;
+      <span><b>3rd Place</b> IL State Science Olympiad</span> &bull;
+      <span><b>5</b> on AP CSP &amp; AP World</span> &bull;
+      <span><b>4.592</b> Weighted GPA</span> &bull;
+      <span><b>Top 3%</b> John Locke Essay (100k+ entries)</span> &bull;
+      <span><b>2nd Place</b> IL National Civics Bee</span> &bull;
+      <span><b>2nd Place</b> National Political Science Exam</span> &bull;
+      <span><b>MIT</b> Zero Robotics Winner</span> &bull;
+      <span><b>3rd Place</b> IL State Science Olympiad</span> &bull;
+      <span><b>5</b> on AP CSP &amp; AP World</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Bento Stats -->
+    <div class="bento">
+      <div class="spot-card">
+        <div class="stat-big">4.592</div>
+        <div class="stat-sub">Weighted GPA</div>
+      </div>
+      <div class="spot-card">
+        <div class="stat-big">Top 3%</div>
+        <div class="stat-sub">John Locke Essay</div>
+      </div>
+      <div class="spot-card">
+        <div class="stat-big">2x</div>
+        <div class="stat-sub">Varsity Athlete</div>
+      </div>
+      <div class="spot-card">
+        <div class="stat-big">6+</div>
+        <div class="stat-sub">National/State Awards</div>
+      </div>
+    </div>
+
+    <!-- Filterable Highlights (Experience + Awards + Volunteering) -->
+    <section id="highlights">
+      <div class="sec-head">
+        <h2 class="sec-title">Experience &amp; Honors</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="stem">STEM</button>
+          <button class="filter-btn" data-filter="leadership">Leadership</button>
+          <button class="filter-btn" data-filter="humanities">Humanities</button>
+          <button class="filter-btn" data-filter="athletics">Athletics</button>
+        </div>
       </div>
 
-      <div class="exp-stack">
+      <div class="grid-2" id="filterGrid">
         <!-- GirlCON -->
-        <div class="card">
+        <div class="spot-card item" data-cat="leadership">
           <div class="card-top">
-            <!-- To use a real logo image, replace this div with: <img src="girlcon.png" class="org-badge" alt="GirlCON"> -->
-            <div class="org-badge badge-girlcon">GC</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">National Team Member &ndash; Public Relations</div>
-                <div class="org">GirlCON</div>
-              </div>
-              <span class="date">Nov 2026 &ndash; Present</span>
+            <div>
+              <div class="card-title">National Team Member &ndash; PR</div>
+              <div class="card-org">GirlCON</div>
             </div>
+            <span class="badge badge-purple">Nov 2026 &ndash; Present</span>
           </div>
-          <p>Serving as a member of the National Public Relations Team in preparation for GirlCON 2027, supporting outreach, branding, and community engagement.</p>
+          <p class="card-desc">Member of the National Public Relations Team preparing outreach and branding for GirlCON 2027.</p>
         </div>
 
         <!-- VFF USA -->
-        <div class="card">
+        <div class="spot-card item" data-cat="leadership">
           <div class="card-top">
-            <div class="org-badge badge-vff">VFF</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">National Youth Leadership Council Member</div>
-                <div class="org">VFF USA</div>
-              </div>
-              <span class="date">Aug 2025 &ndash; Dec 2026</span>
+            <div>
+              <div class="card-title">National Youth Leadership Council</div>
+              <div class="card-org">VFF USA</div>
             </div>
+            <span class="badge badge-purple">Aug 2025 &ndash; Dec 2026</span>
           </div>
-          <ul>
-            <li>Selected as one of 10 students nationwide to serve on the National Youth Leadership Council.</li>
-            <li>Collaborated with a panel of college and high school students to raise funds for rural communities in India through events such as India Giving Day.</li>
+          <ul class="card-list">
+            <li>Selected as 1 of 10 students nationwide.</li>
+            <li>Raised funds for rural communities in India through events like India Giving Day.</li>
           </ul>
         </div>
 
         <!-- MIT Zero Robotics -->
-        <div class="card">
+        <div class="spot-card item" data-cat="stem leadership">
           <div class="card-top">
-            <div class="org-badge badge-mit">MIT</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">Zero Robotics Program Coordinator</div>
-                <div class="org">Massachusetts Institute of Technology &middot; Vernon Hills, IL</div>
-              </div>
-              <span class="date">Jun 2026 &ndash; Aug 2026</span>
+            <div>
+              <div class="card-title">Zero Robotics Program Coordinator</div>
+              <div class="card-org">Massachusetts Institute of Technology</div>
             </div>
+            <span class="badge">Jun &ndash; Aug 2026</span>
           </div>
-          <ul>
-            <li>Helped bring the MIT Zero Robotics Program to 15+ middle and elementary school students.</li>
-            <li>Led weekly meetings on intermediate to advanced projects involving NASA's Astrobee Satellites.</li>
+          <ul class="card-list">
+            <li>Brought MIT Zero Robotics to 15+ middle and elementary school students.</li>
+            <li>Led weekly sessions on NASA's Astrobee Satellites.</li>
             <li>Won the Zero Robotics Student Video Competition @ MIT Media Lab.</li>
           </ul>
         </div>
 
         <!-- North South Foundation -->
-        <div class="card">
+        <div class="spot-card item" data-cat="stem leadership">
           <div class="card-top">
-            <div class="org-badge badge-nsf">NSF</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">Academic Coach (Part-time)</div>
-                <div class="org">North South Foundation &middot; Vernon Hills, IL</div>
-              </div>
-              <span class="date">Jul 2025 &ndash; Oct 2026</span>
+            <div>
+              <div class="card-title">Academic Coach (Part-time)</div>
+              <div class="card-org">North South Foundation</div>
             </div>
+            <span class="badge">Jul 2025 &ndash; Oct 2026</span>
           </div>
-          <ul>
-            <li>Educated students in grades 3&ndash;8 in biology, computer science, and mathematics in a collaborative setting.</li>
-            <li>Assisted in teaching grades 6&ndash;8 topics including microbiology, anatomy, cryptography, and physics.</li>
+          <p class="card-desc">Taught grades 3&ndash;8 biology, CS, and math, plus grades 6&ndash;8 microbiology, anatomy, cryptography, and physics.</p>
+        </div>
+
+        <!-- STEAM Scholar -->
+        <div class="spot-card item" data-cat="stem leadership">
+          <div class="card-top">
+            <div>
+              <div class="card-title">STEAM Scholar Award Recipient</div>
+              <div class="card-org">Rep. Brad Schneider</div>
+            </div>
+            <span class="badge badge-green">Oct 2026</span>
+          </div>
+          <p class="card-desc">Honored for achievement and leadership across Science, Technology, Engineering, Arts, and Math.</p>
+        </div>
+
+        <!-- John Locke -->
+        <div class="spot-card item" data-cat="humanities">
+          <div class="card-top">
+            <div>
+              <div class="card-title">John Locke Global Essay &ndash; High Commendation</div>
+              <div class="card-org">The John Locke Institute</div>
+            </div>
+            <span class="badge badge-purple">Jul 2026</span>
+          </div>
+          <p class="card-desc">Top 3% worldwide out of 100,000+ entries for &ldquo;The Philosophy of Right &amp; Wrong.&rdquo;</p>
+        </div>
+
+        <!-- IAC / Political Science / NATO -->
+        <div class="spot-card item" data-cat="humanities">
+          <div class="card-top">
+            <div>
+              <div class="card-title">IAC National Competitor &amp; Awardee</div>
+              <div class="card-org">Orlando, FL</div>
+            </div>
+            <span class="badge badge-purple">May &ndash; Jun 2025</span>
+          </div>
+          <ul class="card-list">
+            <li>2nd Place Nationally &ndash; Political Science Exam &amp; Model UN Crisis.</li>
+            <li>Outstanding Delegate (United Kingdom) &ndash; NATO 2026 Crisis Simulation.</li>
+            <li>Top 5 National Biology Exam; Quarterfinalist in Science &amp; History Bees.</li>
+            <li>Qualified for Intl. Environmental Science Olympiad (Puerto Rico) &amp; Intl. History Olympiad (Vienna).</li>
           </ul>
         </div>
 
-        <!-- IAC -->
-        <div class="card">
+        <!-- National Civics Bee -->
+        <div class="spot-card item" data-cat="humanities">
           <div class="card-top">
-            <div class="org-badge badge-iac">IAC</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">National Competitor</div>
-                <div class="org">International Academic Competitions &middot; Orlando, FL</div>
-              </div>
-              <span class="date">May 2025 &ndash; Jun 2025</span>
+            <div>
+              <div class="card-title">National Civics Bee &ndash; 2nd Place Statewide</div>
+              <div class="card-org">State of Illinois</div>
             </div>
+            <span class="badge badge-green">Jul 2025</span>
           </div>
-          <ul>
-            <li>Quarterfinalist in the National Science &amp; History Bees; placed 2nd in both Model UN Crisis Delegation and the National Political Science Exam, plus Top 5 in the National Biology Exam.</li>
-            <li>Qualified for the International Environmental Science Olympiad (Puerto Rico) and the International History Olympiad (Vienna, Austria).</li>
-          </ul>
+          <p class="card-desc">Earned 2nd place at the Illinois state finals of the National Civics Bee competition.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- Academics & Courses -->
-    <section id="academics" class="reveal">
-      <div class="section-header">
-        <h2 class="section-title">Academics &amp; Coursework</h2>
-        <span class="section-sub">Vernon Hills High School &bull; Class of 2029</span>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
+        <!-- Science Olympiad State -->
+        <div class="spot-card item" data-cat="stem">
           <div class="card-top">
-            <div class="org-badge badge-vhhs">VHHS</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">Vernon Hills High School</div>
-                <div class="org">Grade 10 &bull; Weighted GPA: 4.592</div>
-              </div>
-              <span class="date">2025 &ndash; 2029</span>
+            <div>
+              <div class="card-title">Science Olympiad State Medals</div>
+              <div class="card-org">3rd-Place Team &middot; IL State @ UIUC</div>
             </div>
+            <span class="badge">Apr 2025</span>
           </div>
-          <p style="margin-bottom: 0.35rem;"><strong>Sophomore Year Course Load:</strong></p>
           <div class="tags">
-            <span class="tag">AP Computer Science A</span>
-            <span class="tag">AP Statistics</span>
-            <span class="tag">AP Precalculus</span>
-            <span class="tag">AP Biology</span>
-            <span class="tag">AP Psychology</span>
-            <span class="tag tag-purple">Spanish 4 Honors</span>
-            <span class="tag tag-purple">World Lit &amp; Comp Honors</span>
-          </div>
-          <p style="margin-top: 1.15rem; margin-bottom: 0.35rem;"><strong>Completed AP Exams:</strong></p>
-          <div class="tags">
-            <span class="tag">AP Computer Science Principles &bull; Score: 5</span>
-            <span class="tag">AP World History: Modern &bull; Score: 5</span>
+            <span class="tag">&#129351; 1st Anatomy (2024)</span>
+            <span class="tag">&#129351; 1st Microbe Mission</span>
+            <span class="tag">&#129352; 2nd Disease Detectives</span>
+            <span class="tag">&#129352; 2nd Anatomy (2025)</span>
+            <span class="tag">&#129353; 3rd Air Trajectory</span>
+            <span class="tag">5th Ecology</span>
           </div>
         </div>
 
-        <div class="card">
+        <!-- Volunteering -->
+        <div class="spot-card item" data-cat="stem leadership">
           <div class="card-top">
-            <div class="org-badge badge-anth">AI</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">Licenses, Schools &amp; Languages</div>
-                <div class="org">Credentials &amp; Fluency</div>
-              </div>
+            <div>
+              <div class="card-title">Science Olympiad Proctor</div>
+              <div class="card-org">UChicago &amp; College of Lake County</div>
             </div>
+            <span class="badge badge-green">Jan &amp; Mar 2026</span>
           </div>
-          <p><strong>AI Fluency for Non-Profits</strong> &mdash; Anthropic (Issued Jun 2026)</p>
-          <p style="margin-top: 0.65rem;"><strong>Forest Bluff School</strong> &mdash; 2016 &ndash; 2020</p>
-          <p style="margin-top: 1rem; margin-bottom: 0.25rem;"><strong>Languages:</strong></p>
+          <p class="card-desc">Proctored Division B Hovercraft at UChicago (12+ volunteer hours) and served as Regional Proctor at College of Lake County.</p>
+        </div>
+
+        <!-- Varsity Athletics -->
+        <div class="spot-card item" data-cat="athletics">
+          <div class="card-top">
+            <div>
+              <div class="card-title">Varsity Tennis &amp; Varsity Track</div>
+              <div class="card-org">Vernon Hills High School</div>
+            </div>
+            <span class="badge badge-green">Active</span>
+          </div>
+          <p class="card-desc">Dual-sport varsity athlete competing in Tennis and Track &amp; Field endurance events.</p>
           <div class="tags">
-            <span class="tag">English (Native / Bilingual)</span>
-            <span class="tag">Hindi (Limited Working)</span>
-            <span class="tag tag-purple">Spanish (Honors Level 4)</span>
+            <span class="tag">&#127934; Varsity Tennis</span>
+            <span class="tag">&#127939; 4x800m Relay</span>
+            <span class="tag">&#127939; 1600m</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Honors & Awards -->
-    <section id="awards" class="reveal">
-      <div class="section-header">
-        <h2 class="section-title">Honors &amp; Awards</h2>
-        <span class="section-sub">National, State &amp; Global Recognition</span>
+    <!-- Places -->
+    <section id="places">
+      <div class="sec-head">
+        <h2 class="sec-title">Campuses &amp; Venues</h2>
       </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-meta" style="margin-bottom: 0.4rem;">
-            <div class="role">STEAM Scholar Award Recipient</div>
-            <span class="date">Oct 2026</span>
+      <div class="grid-4">
+        <div class="spot-card place-card">
+          <img src="https://www.tclf.org/sites/default/files/styles/full_width/public/thumbnails/image/MIT_JohnPhelan_2011.jpg?itok=68NsIGlv" alt="MIT campus dome" />
+          <div class="place-body">
+            <div class="card-title">MIT</div>
+            <div class="card-org">Zero Robotics &amp; Media Lab</div>
           </div>
-          <div class="org" style="margin-bottom: 0.5rem;">Issued by Congressman Brad Schneider</div>
-          <p>Recognized for achievement and leadership across Science, Technology, Engineering, Arts, and Mathematics.</p>
         </div>
-
-        <div class="card">
-          <div class="card-meta" style="margin-bottom: 0.4rem;">
-            <div class="role">John Locke Global Essay Competition</div>
-            <span class="date">Jul 2026</span>
+        <div class="spot-card place-card">
+          <img src="https://news.uchicago.edu/sites/default/files/styles/gallery/public/images/2018-07/Campus.jpg?h=81f7e332&itok=VDRipNcI" alt="University of Chicago campus" />
+          <div class="place-body">
+            <div class="card-title">UChicago</div>
+            <div class="card-org">SciOly Proctor (12+ hrs)</div>
           </div>
-          <div class="org" style="margin-bottom: 0.5rem;">High Commendation &middot; The John Locke Institute</div>
-          <p>Top 3% worldwide out of 100,000+ entries with an essay covering &ldquo;The Philosophy of Right &amp; Wrong.&rdquo;</p>
         </div>
-
-        <div class="card">
-          <div class="card-meta" style="margin-bottom: 0.4rem;">
-            <div class="role">National Civics Bee &ndash; State of Illinois</div>
-            <span class="date">Jul 2025</span>
+        <div class="spot-card place-card">
+          <img src="https://www.visitlakecounty.org/images/member_photos/Southlake%20Campus.jpg" alt="College of Lake County" />
+          <div class="place-body">
+            <div class="card-title">College of Lake County</div>
+            <div class="card-org">Regional Proctor (Div. B)</div>
           </div>
-          <div class="org" style="margin-bottom: 0.5rem;">2nd Place Statewide</div>
-          <p>Earned 2nd place at the State of Illinois National Civics Bee competition.</p>
         </div>
-
-        <div class="card">
-          <div class="card-meta" style="margin-bottom: 0.4rem;">
-            <div class="role">National Political Science Exam Award</div>
-            <span class="date">May 2025</span>
-          </div>
-          <div class="org" style="margin-bottom: 0.5rem;">2nd Place Nationally &middot; IAC Nationals (Orlando, FL)</div>
-          <p>Earned 2nd place nationally competing against top students from across the country.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-meta" style="margin-bottom: 0.4rem;">
-            <div class="role">Outstanding Delegate: NATO 2026 Crisis</div>
-            <span class="date">May 2025</span>
-          </div>
-          <div class="org" style="margin-bottom: 0.5rem;">International Academic Competitions</div>
-          <p>Recognized as the most Outstanding Delegate representing the United Kingdom in &ldquo;The American Withdrawal and the Rise of the Minsk Pact&rdquo; national crisis simulation.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-meta" style="margin-bottom: 0.4rem;">
-            <div class="role">Science Olympiad State Award Recipient</div>
-            <span class="date">Apr 2025</span>
-          </div>
-          <div class="org" style="margin-bottom: 0.4rem;">3rd-Place Team &middot; IL State Tournament @ UIUC</div>
-          <div class="medal-list">
-            <span class="medal">&#129351; 1st Anatomy &amp; Physiology (2024)</span>
-            <span class="medal">&#129351; 1st Microbe Mission</span>
-            <span class="medal">&#129352; 2nd Disease Detectives</span>
-            <span class="medal">&#129352; 2nd Anatomy &amp; Physiology (2025)</span>
-            <span class="medal">&#129353; 3rd Air Trajectory</span>
-            <span class="medal">&#127941; 5th Ecology</span>
+        <div class="spot-card place-card">
+          <img src="https://media.istockphoto.com/id/640249802/photo/downtown-orlando-florida-lake-eola-city-architecture-with-palm-trees.jpg?s=1024x1024&w=is&k=20&c=jkEYLAdNCz2N0KYlcBJUm_rWKs7G9hoKPiwBjkhHePQ=" alt="Orlando Florida" />
+          <div class="place-body">
+            <div class="card-title">Orlando, FL</div>
+            <div class="card-org">IAC Nationals</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects & Athletics -->
-    <section id="projects" class="reveal">
-      <div class="section-header">
-        <h2 class="section-title">Featured Project &amp; Athletics</h2>
-        <span class="section-sub">Innovation &amp; Varsity Sports</span>
+    <!-- Academics & Projects -->
+    <section id="academics">
+      <div class="sec-head">
+        <h2 class="sec-title">Academics &amp; Featured Build</h2>
       </div>
-
       <div class="grid-2">
-        <div class="card">
+        <div class="spot-card">
           <div class="card-top">
-            <div class="org-badge badge-medscan">MS</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">MedScan</div>
-                <div class="org">Intelligent Pre-Visit Medical Assistant</div>
-              </div>
-              <span class="date">Apr &ndash; Jun 2025</span>
+            <div>
+              <div class="card-title">Vernon Hills High School</div>
+              <div class="card-org">Class of 2029 &middot; 4.592 Weighted GPA</div>
             </div>
+            <span class="badge">Grade 10</span>
           </div>
-          <p>
-            Streamlines doctor appointments by engaging patients with quick pre-visit questions about symptoms and health status, then intelligently summarizing responses with medical history to give doctors a clear overview before consultations begin.
+          <p class="card-desc"><strong>Sophomore Schedule:</strong></p>
+          <div class="tags">
+            <span class="tag">AP CSA</span>
+            <span class="tag">AP Stats</span>
+            <span class="tag">AP Precalc</span>
+            <span class="tag">AP Bio</span>
+            <span class="tag">AP Psych</span>
+            <span class="tag">Spanish 4 H</span>
+            <span class="tag">World Lit &amp; Comp H</span>
+          </div>
+          <p class="card-desc" style="margin-top: 0.9rem;"><strong>AP Scores:</strong> AP CSP (5) &middot; AP World History (5)</p>
+          <p class="card-desc"><strong>Languages:</strong> English &middot; Hindi &middot; Spanish</p>
+          <p class="card-desc"><strong>Certification:</strong> AI Fluency for Non-Profits (Anthropic, 2026)</p>
+        </div>
+
+        <div class="spot-card" id="projects">
+          <div class="card-top">
+            <div>
+              <div class="card-title">MedScan</div>
+              <div class="card-org">Pre-Visit Medical Assistant</div>
+            </div>
+            <span class="badge badge-purple">Apr &ndash; Jun 2025</span>
+          </div>
+          <p class="card-desc">
+            Streamlines doctor appointments by asking quick pre-visit symptom questions and summarizing responses with patient history so physicians get a clear, concise overview before consultations begin.
           </p>
           <div class="tags">
             <span class="tag">Healthcare Tech</span>
             <span class="tag">AI Summarization</span>
-            <span class="tag">Patient Experience</span>
+            <span class="tag">UX</span>
           </div>
-        </div>
-
-        <div class="card" id="athletics">
-          <div class="card-top">
-            <div class="org-badge badge-vhhs">VT</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">Varsity Athletics</div>
-                <div class="org">Vernon Hills High School Cougars</div>
-              </div>
-              <span class="date">Active</span>
-            </div>
-          </div>
-          <p>Competing at the varsity level in both individual and relay endurance events while balancing a full AP course load:</p>
-          <div class="tags">
-            <span class="tag">&#127934; Varsity Tennis</span>
-            <span class="tag">&#127939;&#8205;&#9792;&#65039; Varsity Track &ndash; 4x800m Relay</span>
-            <span class="tag">&#127939;&#8205;&#9792;&#65039; Varsity Track &ndash; 1600m</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Volunteering -->
-    <section id="volunteering" class="reveal">
-      <div class="section-header">
-        <h2 class="section-title">Volunteering</h2>
-        <span class="section-sub">Giving Back to the STEM Community</span>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-top">
-            <div class="org-badge badge-scioly">SO</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">Science Olympiad Proctor</div>
-                <div class="org">University of Chicago</div>
-              </div>
-              <span class="date">Jan 2026</span>
-            </div>
-          </div>
-          <ul>
-            <li>Proctored the Division B Hovercraft event at the UChicago invitational.</li>
-            <li>Accumulated 12+ volunteer hours supporting student competitors.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="card-top">
-            <div class="org-badge badge-scioly">SO</div>
-            <div class="card-meta">
-              <div>
-                <div class="role">Regional Proctor &ndash; Division B</div>
-                <div class="org">College of Lake County</div>
-              </div>
-              <span class="date">Mar 2026</span>
-            </div>
-          </div>
-          <p>Served as a regional Science Olympiad proctor helping run Division B events and scoring smoothly.</p>
         </div>
       </div>
     </section>
   </div>
 
   <footer>
-    <p>&copy; 2026 Shaivi Magadum &middot; Vernon Hills, IL &middot; Built for GitHub Pages</p>
+    Built for GitHub Pages &middot;
+    <a href="https://www.linkedin.com/in/shaivi-magadum-0a4082351/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot;
+    <a href="https://github.com/ShaiviMagadum" target="_blank" rel="noopener noreferrer">GitHub</a>
   </footer>
 
   <script>
-    // Dark / Light Mode Toggle
-    const toggleBtn = document.getElementById('themeToggle');
-    const htmlEl = document.documentElement;
+    // Typing Animation
+    const roles = [
+      "PR Team @ GirlCON 2027",
+      "MIT Zero Robotics Coordinator",
+      "Varsity Tennis & Track (4x800, 1600)",
+      "National Youth Leadership Council @ VFF USA",
+      "Builder of MedScan"
+    ];
+    let rIdx = 0, cIdx = 0, deleting = false;
+    const typedEl = document.getElementById('typed');
+    function typeLoop() {
+      const current = roles[rIdx];
+      typedEl.textContent = deleting ? current.slice(0, --cIdx) : current.slice(0, ++cIdx);
+      if (!deleting && cIdx === current.length) {
+        deleting = true;
+        return setTimeout(typeLoop, 1500);
+      }
+      if (deleting && cIdx === 0) {
+        deleting = false;
+        rIdx = (rIdx + 1) % roles.length;
+      }
+      setTimeout(typeLoop, deleting ? 35 : 65);
+    }
+    typeLoop();
 
-    toggleBtn.addEventListener('click', () => {
-      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
-      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      toggleBtn.innerHTML = isDark ? '&#9790; Dark' : '&#9728; Light';
+    // Cursor Spotlight Effect on Cards
+    document.querySelectorAll('.spot-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
     });
 
-    // Smooth Scroll Reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+    // Category Filter Buttons
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          const cats = item.dataset.cat.split(' ');
+          item.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+        });
       });
-    }, { threshold: 0.12 });
+    });
 
-    document.querySelectorAll('.reveal').forEach(section => {
-      observer.observe(section);
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? 'DARK' : 'LIGHT';
     });
   </script>
 </body>
