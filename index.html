@@ -386,7 +386,7 @@
     .badge-purple { background: rgba(124, 58, 237, 0.12); color: var(--accent-2); }
     .badge-green  { background: rgba(5, 150, 105, 0.12); color: var(--accent-3); }
 
-    .card-title { font-size: 1.14rem; font-weight: 700; line-height: 1.25; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .card-title { font-size: 1.14rem; font-weight: 700; line-height: 1.25; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
     .card-org { color: var(--accent); font-size: 0.88rem; font-weight: 600; margin-top: 0.2rem; }
     .card-desc { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
 
@@ -399,7 +399,14 @@
 
     .card-list li { margin-bottom: 0.35rem; }
 
-    .ig-link {
+    .media-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .icon-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -412,9 +419,15 @@
       transition: color 0.2s, border-color 0.2s, transform 0.2s;
     }
 
-    .ig-link:hover {
+    .icon-link.ig:hover {
       color: #e1306c;
       border-color: #e1306c;
+      transform: translateY(-1px);
+    }
+
+    .icon-link.yt:hover {
+      color: #ef4444;
+      border-color: #ef4444;
       transform: translateY(-1px);
     }
 
@@ -446,7 +459,6 @@
     .place-card:hover img { transform: scale(1.05); }
     .place-body { padding: 1.25rem; }
 
-    /* Contact Section */
     .contact-card {
       text-align: center;
       padding: 2.75rem 1.5rem;
@@ -589,14 +601,21 @@
           <div class="card-top">
             <div>
               <div class="card-title">
-                Zero Robotics Program Coordinator
-                <a class="ig-link" href="https://www.instagram.com/zeroroboticsvh/" target="_blank" rel="noopener noreferrer" aria-label="MIT Zero Robotics Vernon Hills Instagram" title="@zeroroboticsvh on Instagram">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </a>
+                <span>Zero Robotics Program Coordinator</span>
+                <span class="media-links">
+                  <a class="icon-link ig" href="https://www.instagram.com/zeroroboticsvh/" target="_blank" rel="noopener noreferrer" aria-label="MIT Zero Robotics Vernon Hills Instagram" title="@zeroroboticsvh on Instagram">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                  </a>
+                  <a class="icon-link yt" href="https://youtu.be/DiIW3FWfVyM" target="_blank" rel="noopener noreferrer" aria-label="MIT Zero Robotics Student Video on YouTube" title="Zero Robotics Video on YouTube">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"></path>
+                    </svg>
+                  </a>
+                </span>
               </div>
               <div class="card-org">Massachusetts Institute of Technology</div>
             </div>
