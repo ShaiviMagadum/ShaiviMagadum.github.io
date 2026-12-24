@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +9,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      --bg: #f6f8fb;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --accent-3: #059669;
+      --border: rgba(15, 23, 42, 0.1);
+      --glow: rgba(2, 132, 199, 0.11);
+      --tag-bg: rgba(15, 23, 42, 0.045);
+      --radius: 22px;
+    }
+
+    [data-theme="dark"] {
       --bg: #07090d;
       --surface: rgba(16, 20, 28, 0.72);
       --surface-solid: #10141c;
@@ -19,20 +34,7 @@
       --accent-3: #34d399;
       --border: rgba(255, 255, 255, 0.08);
       --glow: rgba(56, 189, 248, 0.16);
-      --radius: 22px;
-    }
-
-    [data-theme="light"] {
-      --bg: #f4f6f9;
-      --surface: rgba(255, 255, 255, 0.85);
-      --surface-solid: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-2: #7c3aed;
-      --accent-3: #059669;
-      --border: rgba(15, 23, 42, 0.1);
-      --glow: rgba(2, 132, 199, 0.12);
+      --tag-bg: rgba(255, 255, 255, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,16 +49,15 @@
       transition: background 0.35s ease, color 0.35s ease;
     }
 
-    /* Animated Aurora Mesh Background */
     .aurora {
       position: fixed;
       inset: 0;
       z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(600px circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 60%),
-        radial-gradient(650px circle at 85% 20%, rgba(167, 139, 250, 0.16), transparent 60%),
-        radial-gradient(500px circle at 50% 90%, rgba(52, 211, 153, 0.11), transparent 65%);
+        radial-gradient(600px circle at 15% 15%, rgba(2, 132, 199, 0.13), transparent 60%),
+        radial-gradient(650px circle at 85% 20%, rgba(124, 58, 237, 0.12), transparent 60%),
+        radial-gradient(500px circle at 50% 90%, rgba(5, 150, 105, 0.09), transparent 65%);
       animation: drift 14s ease-in-out infinite alternate;
     }
 
@@ -65,23 +66,21 @@
       100% { transform: scale(1.06) translate(-1%, 2%); }
     }
 
-    /* Subtle Dot Grid Overlay */
     .grid-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
       background-size: 28px 28px;
       mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
     }
 
-    [data-theme="light"] .grid-bg {
-      background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+    [data-theme="dark"] .grid-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
     }
 
-    /* Floating Pill Navbar */
     .nav-wrap {
       position: sticky;
       top: 16px;
@@ -101,7 +100,7 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
-      box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 40px -20px rgba(15, 23, 42, 0.18);
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -134,7 +133,7 @@
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
       transition: color 0.2s;
     }
@@ -161,7 +160,6 @@
       padding: 0 1.5rem;
     }
 
-    /* Hero */
     header {
       padding: 5.5rem 0 3.5rem;
       text-align: center;
@@ -250,11 +248,11 @@
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #07090d;
-      box-shadow: 0 10px 30px -10px var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -10px var(--accent);
     }
 
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px -10px var(--accent-2); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -10px var(--accent-2); }
 
     .btn-ghost {
       background: var(--surface);
@@ -264,13 +262,12 @@
 
     .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-    /* Infinite Marquee */
     .marquee {
       overflow: hidden;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       padding: 0.9rem 0;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(15, 23, 42, 0.02);
       margin-bottom: 3rem;
     }
 
@@ -293,15 +290,13 @@
       to { transform: translateX(-50%); }
     }
 
-    /* Bento Grid Stats */
     .bento {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
-      margin-bottom: 4rem;
+      margin-bottom: 3.5rem;
     }
 
-    /* Spotlight Card Base */
     .spot-card {
       position: relative;
       background: var(--surface);
@@ -310,6 +305,7 @@
       padding: 1.5rem;
       overflow: hidden;
       backdrop-filter: blur(16px);
+      box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.14);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
@@ -324,7 +320,7 @@
     }
 
     .spot-card:hover::before { opacity: 1; }
-    .spot-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.35); }
+    .spot-card:hover { transform: translateY(-4px); border-color: rgba(2, 132, 199, 0.35); }
 
     .stat-big {
       font-family: 'Instrument Serif', serif;
@@ -339,8 +335,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Sections */
-    section { padding: 3rem 0; }
+    section { padding: 2.75rem 0; }
 
     .sec-head {
       display: flex;
@@ -348,55 +343,33 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.65rem;
     }
 
     .sec-title {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.1rem);
+      font-size: clamp(2.1rem, 4.2vw, 3rem);
       font-weight: 400;
       line-height: 1;
     }
 
-    /* Filter Pills */
-    .filters {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
+    .sec-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: all 0.2s;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-    }
-
-    /* Cards Grid */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.15rem; }
-
-    .item.hidden { display: none; }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 0.75rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
     .badge {
@@ -405,20 +378,20 @@
       font-weight: 600;
       padding: 0.28rem 0.65rem;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(2, 132, 199, 0.12);
       color: var(--accent);
       white-space: nowrap;
     }
 
-    .badge-purple { background: rgba(167, 139, 250, 0.15); color: var(--accent-2); }
-    .badge-green  { background: rgba(52, 211, 153, 0.14); color: var(--accent-3); }
+    .badge-purple { background: rgba(124, 58, 237, 0.12); color: var(--accent-2); }
+    .badge-green  { background: rgba(5, 150, 105, 0.12); color: var(--accent-3); }
 
-    .card-title { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+    .card-title { font-size: 1.14rem; font-weight: 700; line-height: 1.25; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .card-org { color: var(--accent); font-size: 0.88rem; font-weight: 600; margin-top: 0.2rem; }
-    .card-desc { color: var(--muted); font-size: 0.92rem; margin-top: 0.55rem; }
+    .card-desc { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
 
     .card-list {
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
       padding-left: 1.15rem;
       color: var(--muted);
       font-size: 0.9rem;
@@ -426,11 +399,30 @@
 
     .card-list li { margin-bottom: 0.35rem; }
 
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--tag-bg);
+      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .ig-link:hover {
+      color: #e1306c;
+      border-color: #e1306c;
+      transform: translateY(-1px);
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-top: 0.9rem;
+      margin-top: 0.85rem;
     }
 
     .tag {
@@ -438,16 +430,15 @@
       font-size: 0.73rem;
       padding: 0.28rem 0.65rem;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--tag-bg);
       border: 1px solid var(--border);
       color: var(--text);
     }
 
-    /* Place Image Cards */
     .place-card { padding: 0; }
     .place-card img {
       width: 100%;
-      height: 180px;
+      height: 185px;
       object-fit: cover;
       display: block;
       transition: transform 0.4s ease;
@@ -455,14 +446,28 @@
     .place-card:hover img { transform: scale(1.05); }
     .place-body { padding: 1.25rem; }
 
+    /* Contact Section */
+    .contact-card {
+      text-align: center;
+      padding: 2.75rem 1.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
     footer {
       text-align: center;
-      padding: 3.5rem 1.5rem;
+      padding: 2.25rem 1.5rem 3rem;
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       border-top: 1px solid var(--border);
-      margin-top: 3rem;
+      margin-top: 1.5rem;
     }
 
     footer a { color: var(--accent); text-decoration: none; }
@@ -482,12 +487,13 @@
     <nav>
       <a href="#" class="brand"><span class="brand-dot"></span> shaivi.dev</a>
       <div class="nav-links">
-        <a href="#highlights">Highlights</a>
+        <a href="#experience">Experience</a>
+        <a href="#honors">Honors</a>
         <a href="#places">Places</a>
         <a href="#academics">Academics</a>
-        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
       </div>
-      <button class="theme-btn" id="themeBtn">LIGHT</button>
+      <button class="theme-btn" id="themeBtn">DARK</button>
     </nav>
   </div>
 
@@ -500,14 +506,13 @@
         PR Team @ GirlCON, youth council leader, MIT Zero Robotics coordinator, varsity runner &amp; tennis player, and builder of healthcare tech.
       </p>
       <div class="hero-btns">
-        <a href="#highlights" class="btn btn-primary">Explore Work</a>
+        <a href="#experience" class="btn btn-primary">Explore Work</a>
         <a href="https://www.linkedin.com/in/shaivi-magadum-0a4082351/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
         <a href="https://github.com/ShaiviMagadum" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
       </div>
     </header>
   </div>
 
-  <!-- Scrolling Ticker -->
   <div class="marquee">
     <div class="marquee-track">
       <span><b>4.592</b> Weighted GPA</span> &bull;
@@ -528,7 +533,6 @@
   </div>
 
   <div class="container">
-    <!-- Bento Stats -->
     <div class="bento">
       <div class="spot-card">
         <div class="stat-big">4.592</div>
@@ -548,22 +552,15 @@
       </div>
     </div>
 
-    <!-- Filterable Highlights (Experience + Awards + Volunteering) -->
-    <section id="highlights">
+    <!-- Separate Experience Section -->
+    <section id="experience">
       <div class="sec-head">
-        <h2 class="sec-title">Experience &amp; Honors</h2>
-        <div class="filters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="stem">STEM</button>
-          <button class="filter-btn" data-filter="leadership">Leadership</button>
-          <button class="filter-btn" data-filter="humanities">Humanities</button>
-          <button class="filter-btn" data-filter="athletics">Athletics</button>
-        </div>
+        <h2 class="sec-title">Experience</h2>
+        <span class="sec-sub">Leadership, Teaching &amp; Volunteering</span>
       </div>
 
-      <div class="grid-2" id="filterGrid">
-        <!-- GirlCON -->
-        <div class="spot-card item" data-cat="leadership">
+      <div class="grid-2">
+        <div class="spot-card">
           <div class="card-top">
             <div>
               <div class="card-title">National Team Member &ndash; PR</div>
@@ -574,8 +571,7 @@
           <p class="card-desc">Member of the National Public Relations Team preparing outreach and branding for GirlCON 2027.</p>
         </div>
 
-        <!-- VFF USA -->
-        <div class="spot-card item" data-cat="leadership">
+        <div class="spot-card">
           <div class="card-top">
             <div>
               <div class="card-title">National Youth Leadership Council</div>
@@ -589,11 +585,19 @@
           </ul>
         </div>
 
-        <!-- MIT Zero Robotics -->
-        <div class="spot-card item" data-cat="stem leadership">
+        <div class="spot-card">
           <div class="card-top">
             <div>
-              <div class="card-title">Zero Robotics Program Coordinator</div>
+              <div class="card-title">
+                Zero Robotics Program Coordinator
+                <a class="ig-link" href="https://www.instagram.com/zeroroboticsvh/" target="_blank" rel="noopener noreferrer" aria-label="MIT Zero Robotics Vernon Hills Instagram" title="@zeroroboticsvh on Instagram">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+              </div>
               <div class="card-org">Massachusetts Institute of Technology</div>
             </div>
             <span class="badge">Jun &ndash; Aug 2026</span>
@@ -605,8 +609,7 @@
           </ul>
         </div>
 
-        <!-- North South Foundation -->
-        <div class="spot-card item" data-cat="stem leadership">
+        <div class="spot-card">
           <div class="card-top">
             <div>
               <div class="card-title">Academic Coach (Part-time)</div>
@@ -617,92 +620,18 @@
           <p class="card-desc">Taught grades 3&ndash;8 biology, CS, and math, plus grades 6&ndash;8 microbiology, anatomy, cryptography, and physics.</p>
         </div>
 
-        <!-- STEAM Scholar -->
-        <div class="spot-card item" data-cat="stem leadership">
-          <div class="card-top">
-            <div>
-              <div class="card-title">STEAM Scholar Award Recipient</div>
-              <div class="card-org">Rep. Brad Schneider</div>
-            </div>
-            <span class="badge badge-green">Oct 2026</span>
-          </div>
-          <p class="card-desc">Honored for achievement and leadership across Science, Technology, Engineering, Arts, and Math.</p>
-        </div>
-
-        <!-- John Locke -->
-        <div class="spot-card item" data-cat="humanities">
-          <div class="card-top">
-            <div>
-              <div class="card-title">John Locke Global Essay &ndash; High Commendation</div>
-              <div class="card-org">The John Locke Institute</div>
-            </div>
-            <span class="badge badge-purple">Jul 2026</span>
-          </div>
-          <p class="card-desc">Top 3% worldwide out of 100,000+ entries for &ldquo;The Philosophy of Right &amp; Wrong.&rdquo;</p>
-        </div>
-
-        <!-- IAC / Political Science / NATO -->
-        <div class="spot-card item" data-cat="humanities">
-          <div class="card-top">
-            <div>
-              <div class="card-title">IAC National Competitor &amp; Awardee</div>
-              <div class="card-org">Orlando, FL</div>
-            </div>
-            <span class="badge badge-purple">May &ndash; Jun 2025</span>
-          </div>
-          <ul class="card-list">
-            <li>2nd Place Nationally &ndash; Political Science Exam &amp; Model UN Crisis.</li>
-            <li>Outstanding Delegate (United Kingdom) &ndash; NATO 2026 Crisis Simulation.</li>
-            <li>Top 5 National Biology Exam; Quarterfinalist in Science &amp; History Bees.</li>
-            <li>Qualified for Intl. Environmental Science Olympiad (Puerto Rico) &amp; Intl. History Olympiad (Vienna).</li>
-          </ul>
-        </div>
-
-        <!-- National Civics Bee -->
-        <div class="spot-card item" data-cat="humanities">
-          <div class="card-top">
-            <div>
-              <div class="card-title">National Civics Bee &ndash; 2nd Place Statewide</div>
-              <div class="card-org">State of Illinois</div>
-            </div>
-            <span class="badge badge-green">Jul 2025</span>
-          </div>
-          <p class="card-desc">Earned 2nd place at the Illinois state finals of the National Civics Bee competition.</p>
-        </div>
-
-        <!-- Science Olympiad State -->
-        <div class="spot-card item" data-cat="stem">
-          <div class="card-top">
-            <div>
-              <div class="card-title">Science Olympiad State Medals</div>
-              <div class="card-org">3rd-Place Team &middot; IL State @ UIUC</div>
-            </div>
-            <span class="badge">Apr 2025</span>
-          </div>
-          <div class="tags">
-            <span class="tag">&#129351; 1st Anatomy (2024)</span>
-            <span class="tag">&#129351; 1st Microbe Mission</span>
-            <span class="tag">&#129352; 2nd Disease Detectives</span>
-            <span class="tag">&#129352; 2nd Anatomy (2025)</span>
-            <span class="tag">&#129353; 3rd Air Trajectory</span>
-            <span class="tag">5th Ecology</span>
-          </div>
-        </div>
-
-        <!-- Volunteering -->
-        <div class="spot-card item" data-cat="stem leadership">
+        <div class="spot-card">
           <div class="card-top">
             <div>
               <div class="card-title">Science Olympiad Proctor</div>
-              <div class="card-org">UChicago &amp; College of Lake County</div>
+              <div class="card-org">University of Chicago &amp; College of Lake County</div>
             </div>
             <span class="badge badge-green">Jan &amp; Mar 2026</span>
           </div>
           <p class="card-desc">Proctored Division B Hovercraft at UChicago (12+ volunteer hours) and served as Regional Proctor at College of Lake County.</p>
         </div>
 
-        <!-- Varsity Athletics -->
-        <div class="spot-card item" data-cat="athletics">
+        <div class="spot-card">
           <div class="card-top">
             <div>
               <div class="card-title">Varsity Tennis &amp; Varsity Track</div>
@@ -720,10 +649,88 @@
       </div>
     </section>
 
+    <!-- Separate Honors & Awards Section -->
+    <section id="honors">
+      <div class="sec-head">
+        <h2 class="sec-title">Honors &amp; Awards</h2>
+        <span class="sec-sub">National, State &amp; Global Recognition</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="spot-card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">STEAM Scholar Award Recipient</div>
+              <div class="card-org">Rep. Brad Schneider</div>
+            </div>
+            <span class="badge badge-green">Oct 2026</span>
+          </div>
+          <p class="card-desc">Honored for achievement and leadership across Science, Technology, Engineering, Arts, and Math.</p>
+        </div>
+
+        <div class="spot-card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">John Locke Global Essay &ndash; High Commendation</div>
+              <div class="card-org">The John Locke Institute</div>
+            </div>
+            <span class="badge badge-purple">Jul 2026</span>
+          </div>
+          <p class="card-desc">Top 3% worldwide out of 100,000+ entries for &ldquo;The Philosophy of Right &amp; Wrong.&rdquo;</p>
+        </div>
+
+        <div class="spot-card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">National Civics Bee &ndash; 2nd Place Statewide</div>
+              <div class="card-org">State of Illinois</div>
+            </div>
+            <span class="badge badge-green">Jul 2025</span>
+          </div>
+          <p class="card-desc">Earned 2nd place at the Illinois state finals of the National Civics Bee competition.</p>
+        </div>
+
+        <div class="spot-card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">IAC National Competitor &amp; Awardee</div>
+              <div class="card-org">Orlando, FL</div>
+            </div>
+            <span class="badge badge-purple">May &ndash; Jun 2025</span>
+          </div>
+          <ul class="card-list">
+            <li>2nd Place Nationally &ndash; Political Science Exam &amp; Model UN Crisis.</li>
+            <li>Outstanding Delegate (United Kingdom) &ndash; NATO 2026 Crisis Simulation.</li>
+            <li>Top 5 National Biology Exam; Quarterfinalist in Science &amp; History Bees.</li>
+            <li>Qualified for Intl. Environmental Science Olympiad (Puerto Rico) &amp; Intl. History Olympiad (Vienna).</li>
+          </ul>
+        </div>
+
+        <div class="spot-card" style="grid-column: 1 / -1;">
+          <div class="card-top">
+            <div>
+              <div class="card-title">Science Olympiad State Medals</div>
+              <div class="card-org">3rd-Place Team &middot; IL State Tournament @ UIUC</div>
+            </div>
+            <span class="badge">Apr 2025</span>
+          </div>
+          <div class="tags">
+            <span class="tag">&#129351; 1st Anatomy &amp; Physiology (2024)</span>
+            <span class="tag">&#129351; 1st Microbe Mission</span>
+            <span class="tag">&#129352; 2nd Disease Detectives</span>
+            <span class="tag">&#129352; 2nd Anatomy &amp; Physiology (2025)</span>
+            <span class="tag">&#129353; 3rd Air Trajectory</span>
+            <span class="tag">5th Ecology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Places -->
     <section id="places">
       <div class="sec-head">
         <h2 class="sec-title">Campuses &amp; Venues</h2>
+        <span class="sec-sub">Programs, Tournaments &amp; Volunteering</span>
       </div>
       <div class="grid-4">
         <div class="spot-card place-card">
@@ -748,7 +755,7 @@
           </div>
         </div>
         <div class="spot-card place-card">
-          <img src="https://media.istockphoto.com/id/640249802/photo/downtown-orlando-florida-lake-eola-city-architecture-with-palm-trees.jpg?s=1024x1024&w=is&k=20&c=jkEYLAdNCz2N0KYlcBJUm_rWKs7G9hoKPiwBjkhHePQ=" alt="Orlando Florida" />
+          <img src="https://images.pixels.com/images/artworkimages/mediumlarge/2/lake-eola-park-orlando-skyline-sunset-gregory-ballos.jpg" alt="Lake Eola Park and Orlando skyline at sunset" />
           <div class="place-body">
             <div class="card-title">Orlando, FL</div>
             <div class="card-org">IAC Nationals</div>
@@ -805,16 +812,31 @@
         </div>
       </div>
     </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="spot-card contact-card">
+        <h2 class="sec-title" style="margin-bottom: 0.5rem;">Let's Connect</h2>
+        <p class="card-desc" style="max-width: 500px; margin: 0 auto;">
+          Open to collaborating on STEM projects, outreach, PR, and student initiatives.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:shaivinmagadum@gmail.com" class="btn btn-primary">shaivinmagadum@gmail.com</a>
+          <a href="https://www.linkedin.com/in/shaivi-magadum-0a4082351/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+          <a href="https://github.com/ShaiviMagadum" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        </div>
+      </div>
+    </section>
   </div>
 
   <footer>
-    Built for GitHub Pages &middot;
+    &copy; 2026 Shaivi Magadum &middot;
+    <a href="mailto:shaivinmagadum@gmail.com">shaivinmagadum@gmail.com</a> &middot;
     <a href="https://www.linkedin.com/in/shaivi-magadum-0a4082351/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot;
     <a href="https://github.com/ShaiviMagadum" target="_blank" rel="noopener noreferrer">GitHub</a>
   </footer>
 
   <script>
-    // Typing Animation
     const roles = [
       "PR Team @ GirlCON 2027",
       "MIT Zero Robotics Coordinator",
@@ -839,7 +861,6 @@
     }
     typeLoop();
 
-    // Cursor Spotlight Effect on Cards
     document.querySelectorAll('.spot-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
@@ -848,22 +869,6 @@
       });
     });
 
-    // Category Filter Buttons
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const items = document.querySelectorAll('.item');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        items.forEach(item => {
-          const cats = item.dataset.cat.split(' ');
-          item.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
-        });
-      });
-    });
-
-    // Theme Toggle
     const themeBtn = document.getElementById('themeBtn');
     themeBtn.addEventListener('click', () => {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
