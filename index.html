@@ -390,6 +390,24 @@
     .card-org { color: var(--accent); font-size: 0.88rem; font-weight: 600; margin-top: 0.2rem; }
     .card-desc { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
 
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .project-link:hover {
+      color: var(--accent-2);
+      transform: translateX(2px);
+    }
+
     .card-list {
       margin-top: 0.55rem;
       padding-left: 1.15rem;
@@ -531,14 +549,14 @@
       <span><b>Top 3%</b> John Locke Essay (100k+ entries)</span> &bull;
       <span><b>2nd Place</b> IL National Civics Bee</span> &bull;
       <span><b>2nd Place</b> National Political Science Exam</span> &bull;
-      <span><b>MIT</b> Zero Robotics Coordinator</span> &bull;
+      <span><b>MIT</b> Zero Robotics Winner</span> &bull;
       <span><b>3rd Place</b> IL State Science Olympiad</span> &bull;
       <span><b>5</b> on AP CSP &amp; AP World</span> &bull;
       <span><b>4.592</b> Weighted GPA</span> &bull;
       <span><b>Top 3%</b> John Locke Essay (100k+ entries)</span> &bull;
       <span><b>2nd Place</b> IL National Civics Bee</span> &bull;
       <span><b>2nd Place</b> National Political Science Exam</span> &bull;
-      <span><b>MIT</b> Zero Robotics Coordinator</span> &bull;
+      <span><b>MIT</b> Zero Robotics Winner</span> &bull;
       <span><b>3rd Place</b> IL State Science Olympiad</span> &bull;
       <span><b>5</b> on AP CSP &amp; AP World</span>
     </div>
@@ -786,7 +804,7 @@
     <!-- Academics & Projects -->
     <section id="academics">
       <div class="sec-head">
-        <h2 class="sec-title">Academics &amp; Featured Build</h2>
+        <h2 class="sec-title">Academics &amp; Projects</h2>
       </div>
       <div class="grid-2">
         <div class="spot-card">
@@ -815,18 +833,35 @@
         <div class="spot-card" id="projects">
           <div class="card-top">
             <div>
-              <div class="card-title">MedScan</div>
-              <div class="card-org">Pre-Visit Medical Assistant</div>
+              <div class="card-title">Projects</div>
+              <div class="card-org">Health &amp; Applied Tech</div>
             </div>
-            <span class="badge badge-purple">Apr &ndash; Jun 2025</span>
+            <span class="badge badge-purple">2 Builds</span>
           </div>
-          <p class="card-desc">
-            Streamlines doctor appointments by asking quick pre-visit symptom questions and summarizing responses with patient history so physicians get a clear, concise overview before consultations begin.
-          </p>
-          <div class="tags">
-            <span class="tag">Healthcare Tech</span>
-            <span class="tag">AI Summarization</span>
-            <span class="tag">UX</span>
+
+          <div style="margin-top: 0.5rem;">
+            <div class="card-title" style="font-size: 1.02rem;">MedScan <span class="badge" style="font-size: 0.68rem;">Apr &ndash; Jun 2025</span></div>
+            <p class="card-desc">
+              Pre-visit medical assistant that asks quick symptom questions and summarizes responses with patient history so doctors get a clear overview before consultations begin.
+            </p>
+            <div class="tags">
+              <span class="tag">Healthcare Tech</span>
+              <span class="tag">AI Summarization</span>
+              <span class="tag">UX</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid var(--border);">
+            <div class="card-title" style="font-size: 1.02rem;">SUBGROUP <span class="badge badge-green" style="font-size: 0.68rem;">Health</span></div>
+            <p class="card-desc">
+              Health-focused web project hosted on GitHub Pages.
+            </p>
+            <div class="tags">
+              <span class="tag">Health</span>
+              <span class="tag">Web</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+            <a class="project-link" href="https://subgroup-health.github.io/" target="_blank" rel="noopener noreferrer">Visit SUBGROUP &#8599;</a>
           </div>
         </div>
       </div>
@@ -861,7 +896,7 @@
       "MIT Zero Robotics Coordinator",
       "Varsity Tennis & Track (4x800, 1600)",
       "National Youth Leadership Council @ VFF USA",
-      "Builder of MedScan"
+      "Builder of MedScan & SUBGROUP"
     ];
     let rIdx = 0, cIdx = 0, deleting = false;
     const typedEl = document.getElementById('typed');
